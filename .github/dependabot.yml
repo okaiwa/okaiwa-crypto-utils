@@ -1,0 +1,18 @@
+version: 2
+
+updates:
+  # GitHub Actions only (no package manager deps — pure Swift CryptoKit + Kotlin javax.crypto)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "dev"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore(deps):"
+    labels:
+      - "dependencies"
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
